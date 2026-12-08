@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Bill #{{ order.id }}</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+
+            background: #f4f6f8;
+
+            font-family: Arial, sans-serif;
+
+            color: #1f2937;
+        }
+
+
+        /* =========================
+           BILL CONTAINER
+        ========================= */
+
+        .bill {
+            width: 100%;
+            max-width: 500px;
+
+            margin: auto;
+
+            background: white;
+
+            padding: 30px;
+
+            box-shadow:
+                0 3px 15px rgba(0, 0, 0, 0.10);
+        }
+
+
+        /* =========================
+           RESTAURANT HEADER
+        ========================= */
+
+        .restaurant-name {
+            text-align: center;
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 5px;
+        }
+
+        .restaurant-subtitle {
+            text-align: center;
+
+            color: #6b7280;
+
+            margin-bottom: 25px;
+        }
+
+        .bill-title {
+            text-align: center;
+
+            font-size: 22px;
+
+            font-weight: bold;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* =========================
+           ORDER INFORMATION
+        ========================= */
+
+        .info {
+            border-top: 2px dashed #333;
+
+            border-bottom: 2px dashed #333;
+
+            padding: 15px 0;
+
+            margin-bottom: 20px;
+        }
+
+        .info-row {
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin: 8px 0;
+        }
+
+        .info-row span:first-child {
+            color: #6b7280;
+        }
+
+        .info-row strong {
+            text-align: right;
+        }
+
+
+        /* =========================
+           ITEMS
+        ========================= */
+
+        .items-header {
+            display: grid;
+
+            grid-template-columns:
+                1fr 60px 90px;
+
+            gap: 10px;
+
+            padding: 10px 0;
+
+            border-bottom: 2px solid #222;
+
+            font-weight: bold;
+        }
+
+        .items-header span:nth-child(2),
+        .items-header span:nth-child(3) {
+            text-align: right;
+        }
+
+        .item {
+            display: grid;
+
+            grid-template-columns:
+                1fr 60px 90px;
+
+            gap: 10px;
+
+            padding: 12px 0;
+
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .item-name {
+            font-weight: bold;
+
+            overflow-wrap: anywhere;
+        }
+
+        .item-qty,
+        .item-price {
+            text-align: right;
+        }
+
+
+        /* =========================
+           SUMMARY
+        ========================= */
+
+        .summary {
+            margin-top: 20px;
+
+            padding-top: 10px;
+        }
+
+        .summary-row {
+            display: flex;
+
+            justify-content: space-between;
+
+            margin: 10px 0;
+        }
+
+        .grand-total {
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-top: 15px;
+
+            padding-top: 15px;
+
+            border-top: 2px solid #222;
+
+            font-size: 23px;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           PAYMENT
+        ========================= */
+
+        .payment {
+            margin-top: 20px;
+            padding: 14px;
+
+            background: #f3f4f6;
+
+            border-radius: 8px;
+
+            display: flex;
+            justify-content: space-between;
+
+            gap: 15px;
+        }
+
+        .payment div {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .payment div span { 
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .payment div strong {
+            font-size: 15px;
+        }
+
+        .payment-status {
+            color: #16a34a;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+            text-align: center;
+
+            margin-top: 30px;
+
+            padding-top: 20px;
+
+            border-top: 2px dashed #333;
+        }
+
+        .thank-you {
+            font-size: 18px;
+
+            font-weight: bold;
+
+            margin-bottom: 5px;
+        }
+
+        .footer-text {
+            color: #6b7280;
+        }
+
+
+        /* =========================
+           PRINT BUTTON
+        ========================= */
+
+        .print-btn {
+            width: 100%;
+
+            margin-top: 25px;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .print-btn:hover {
+            background: #1d4ed8;
+        }
+
+
+        /* =========================
+           LOGOUT BUTTON
+        ========================= */
+
+        .logout-btn {
+            display: block;
+
+            width: 100%;
+
+            margin-top: 12px;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #dc2626;
+
+            color: white;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            text-align: center;
+
+            text-decoration: none;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #b91c1c;
+        }
+
+
+        /* =========================
+           PRINT VERSION
+        ========================= */
+
+        @media print {
+
+            body {
+                background: white;
+
+                padding: 0;
+            }
+
+            .bill {
+                max-width: 100%;
+
+                box-shadow: none;
+
+                padding: 5px;
+            }
+
+            .print-btn,
+            .logout-btn {
+                display: none;
+            }
+
+            .restaurant-name {
+                font-size: 22px;
+            }
+
+            .restaurant-subtitle {
+                margin-bottom: 15px;
+            }
+
+            .bill-title {
+                font-size: 18px;
+
+                margin-bottom: 15px;
+            }
+
+            .footer {
+                margin-top: 20px;
+            }
+
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 500px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .bill {
+                padding: 20px;
+            }
+
+            .restaurant-name {
+                font-size: 24px;
+            }
+
+            .restaurant-subtitle {
+                font-size: 14px;
+            }
+
+            .bill-title {
+                font-size: 20px;
+            }
+
+            .items-header,
+            .item {
+                grid-template-columns:
+                    1fr 40px 80px;
+
+                gap: 6px;
+            }
+
+            .info-row {
+                gap: 10px;
+            }
+
+            .grand-total {
+                font-size: 21px;
+            }
+
+        }
+
+
+        /* =========================
+           SMALL MOBILE
+        ========================= */
+
+        @media (max-width: 360px) {
+
+            body {
+                padding: 5px;
+            }
+
+            .bill {
+                padding: 15px;
+            }
+
+            .items-header,
+            .item {
+                grid-template-columns:
+                    1fr 35px 70px;
+
+                gap: 5px;
+
+                font-size: 14px;
+            }
+
+            .restaurant-name {
+                font-size: 21px;
+            }
+
+            .bill-title {
+                font-size: 18px;
+            }
+
+            .grand-total {
+                font-size: 19px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="bill">
+
+
+    <!-- =========================
+         RESTAURANT HEADER
+    ========================= -->
+
+    <div class="restaurant-name">
+
+        SIGNATURE
+
+    </div>
+
+
+    <div class="restaurant-subtitle">
+
+        Jawad Khan Bistro
+
+    </div>
+
+
+    <div class="bill-title">
+
+        CUSTOMER RECEIPT
+
+    </div>
+
+
+    <!-- =========================
+         ORDER INFORMATION
+    ========================= -->
+
+    <div class="info">
+
+
+        <div class="info-row">
+
+            <span>
+                Order #
+            </span>
+
+            <strong>
+                {{ order.id }}
+            </strong>
+
+        </div>
+
+
+        <div class="info-row">
+
+            <span>
+                Order Type
+            </span>
+
+            <strong>
+                {{ order.get_order_type_display }}
+            </strong>
+
+        </div>
+
+
+        <div class="info-row">
+
+            <span>
+                Table
+            </span>
+
+            <strong>
+
+                {% if order.table %}
+
+                    Table {{ order.table.number }}
+
+                {% else %}
+
+                    Takeaway
+
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+
+        <div class="info-row">
+
+            <span>
+                Payment
+            </span>
+
+            <strong>
+                {{ order.get_payment_method_display }}
+            </strong>
+
+        </div>
+
+
+        <div class="info-row">
+
+            <span>
+                Status
+            </span>
+
+            <strong>
+                {{ order.get_status_display }}
+            </strong>
+
+        </div>
+
+
+        <div class="info-row">
+
+            <span>
+                Date
+            </span>
+
+            <strong>
+                {{ order.created_at|date:"d M Y" }}
+            </strong>
+
+        </div>
+
+
+        <div class="info-row">
+
+            <span>
+                Time
+            </span>
+
+            <strong>
+                {{ order.created_at|date:"h:i A" }}
+            </strong>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =========================
+         ITEMS HEADER
+    ========================= -->
+
+    <div class="items-header">
+
+        <span>
+            Item
+        </span>
+
+        <span>
+            Qty
+        </span>
+
+        <span>
+            Amount
+        </span>
+
+    </div>
+
+
+    <!-- =========================
+         ORDER ITEMS
+    ========================= -->
+
+    {% for item in items %}
+
+        <div class="item">
+
+
+            <span class="item-name">
+
+                {{ item.menu_item.name }}
+
+            </span>
+
+
+            <span class="item-qty">
+
+                {{ item.quantity }}
+
+            </span>
+
+
+            <span class="item-price">
+
+                Rs. {{ item.get_total }}
+
+            </span>
+
+
+        </div>
+
+    {% empty %}
+
+        <div style="
+            text-align: center;
+            padding: 20px;
+            color: #777;
+        ">
+
+            No items found.
+
+        </div>
+
+    {% endfor %}
+
+
+    <!-- =========================
+         SUMMARY
+    ========================= -->
+
+    <div class="summary">
+
+
+        <div class="summary-row">
+
+            <span>
+                Subtotal
+            </span>
+
+            <strong>
+                Rs. {{ order.total }}
+            </strong>
+
+        </div>
+
+
+        <div class="summary-row">
+
+            <span>
+                Discount
+            </span>
+
+            <strong>
+                Rs. 0
+            </strong>
+
+        </div>
+
+
+        <div class="grand-total">
+
+            <span>
+                TOTAL
+            </span>
+
+            <span>
+                Rs. {{ order.total }}
+            </span>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =========================
+         PAYMENT
+    ========================= -->
+
+    <div class="payment">
+
+    <div>
+        <span>
+            Payment Method
+        </span>
+
+        <strong>
+            {{ order.get_payment_method_display }}
+        </strong>
+    </div>
+
+    <div>
+        <span>
+            Payment Status
+        </span>
+
+        <strong class="payment-status">
+            {{ order.get_payment_status_display }}
+        </strong>
+    </div>
+
+</div>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <div class="footer">
+
+        <div class="thank-you">
+
+            Thank You!
+
+        </div>
+
+        <div class="footer-text">
+
+            Please visit us again.
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         PRINT BUTTON
+    ========================= -->
+
+    <button
+        type="button"
+        class="print-btn"
+        onclick="window.print()"
+    >
+
+        🖨️ Print Bill
+
+    </button>
+
+
+    <!-- =========================
+         LOGOUT
+    ========================= -->
+
+    <a
+        href="{% url 'logout' %}"
+        class="logout-btn"
+    >
+
+        🚪 Logout
+
+    </a>
+
+
+</div>
+
+
+</body>
+
+</html>

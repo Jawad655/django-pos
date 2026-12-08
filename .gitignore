@@ -1,0 +1,8 @@
+venv/
+media/
+staticfiles/
+Assets/
+db.sqlite3
+backup.json
+__pycache__/
+*.pyc
