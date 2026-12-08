@@ -149,7 +149,11 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 if dj_database_url and os.environ.get("DATABASE_URL"):
     DATABASES = {
-        'default': dj_database_url.config(...)
+        'default': dj_database_url.parse(
+            os.environ.get("DATABASE_URL"),
+            conn_max_age=600,
+            ssl_require=True
+        )
     }
 else:
     DATABASES = {
@@ -158,7 +162,6 @@ else:
             'NAME': BASE_DIR / 'db.sqlite3',
         }
     }
-
 # =========================================================
 # PASSWORD VALIDATION
 # =========================================================
