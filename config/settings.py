@@ -69,6 +69,8 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
 
     "pos",
+    
+    "website",
 ]
 
 
