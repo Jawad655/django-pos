@@ -3,7 +3,6 @@ from django.contrib.admin import SimpleListFilter
 from django.db import models
 
 from .models import (
-    Branch,
     Category,
     MenuItem,
     Table,
@@ -15,12 +14,6 @@ from .models import (
     MenuItemIngredient,
 )
 
-@admin.register(Branch)
-class BranchAdmin(admin.ModelAdmin):
-    list_display = (
-        "id",
-        "name",
-    )
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
@@ -28,7 +21,6 @@ class CategoryAdmin(admin.ModelAdmin):
     list_display = (
         "id",
         "name",
-        "branch",
     )
 
 
