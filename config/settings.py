@@ -38,7 +38,17 @@ DEBUG = True
 # =========================================================
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.onrender.com', 'django-pos-ekij.onrender.com']
-CSRF_TRUSTED_ORIGINS = ['https://django-pos-ekij.onrender.com', 'https://*.onrender.com']
+CSRF_TRUSTED_ORIGINS = [
+    'https://django-pos-ekij.onrender.com',
+    'https://*.onrender.com',
+]
+
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+USE_X_FORWARDED_HOST = True
+USE_X_FORWARDED_PORT = True
+
+CSRF_COOKIE_SECURE = True
+SESSION_COOKIE_SECURE = True
 
 # =========================================================
 # APPLICATIONS
