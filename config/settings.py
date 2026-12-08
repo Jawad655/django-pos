@@ -36,11 +36,8 @@ DEBUG = True
 # ALLOWED HOSTS
 # =========================================================
 
-ALLOWED_HOSTS = [
-    "localhost",
-    "127.0.0.1",
-]
-
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.onrender.com', 'django-pos-ekij.onrender.com']
+CSRF_TRUSTED_ORIGINS = ['https://django-pos-ekij.onrender.com', 'https://*.onrender.com']
 
 # =========================================================
 # APPLICATIONS
