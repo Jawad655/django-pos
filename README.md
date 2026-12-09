@@ -3,9 +3,9 @@
 A complete and professional Point of Sale system for Restaurants, Cafes and Hotels. Built with Django + Python.
 
 ## 📹 Demo Video - 2 Minute 24 Seconds
-Complete system ka walkthrough dekhain:
+Watch Complete system walkthrough:
 
-**Video me Cover hua hai:**
+**Video is cover with:**
 1.  Admin Login
 2.  Menu Management 
 3.  POS Billing with Table System + KOT Print
@@ -39,7 +39,7 @@ Complete system ka walkthrough dekhain:
 
 ## ⚙️ Installation Guide
 
-1.  **Repo clone karo**
+1.  **Repo clone**
     ```bash
     git clone https://github.com/Jawad655/django-pos
     cd django-pos
@@ -51,4 +51,4 @@ Serious buyers contact: `0300-9497664`
 Ya DM: @jawad655
 
 ---
-*Note: Ye private repo hai. Demo ke liye video/screenshots available hain.*
+*Note: This a private repo. For Demo , video/screenshots are available.*
