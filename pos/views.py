@@ -626,6 +626,8 @@ def dashboard(request):
     occupied_tables = Table.objects.filter(
         is_occupied=True
     ).count()
+    
+    recent_orders = orders.order_by("-created_at")[:10]
 
     low_stock_items = [
         ingredient
@@ -654,6 +656,7 @@ def dashboard(request):
             "total_tables": total_tables,
             "occupied_tables": occupied_tables,
             "low_stock_items": low_stock_items,
+            "recent_orders": recent_orders,
         }
     )
 
