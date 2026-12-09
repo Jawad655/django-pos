@@ -1406,6 +1406,8 @@ def create_order(request):
         order.service_charge = service_charge
         order.paid_amount = paid_amount
         order.change_amount = change_amount
+        if payment_status == "paid":
+            order.status = "completed"
         order.payment_status = payment_status
 
         order.save()
@@ -1720,6 +1722,18 @@ def sales_report(request):
     total_sales = completed_orders.aggregate(
         total=Sum("total")
     )["total"] or Decimal("0")
+    
+    cash_total = completed_orders.filter(
+        payment_method="cash"
+    ).aggregate(total=Sum("total"))["total"] or Decimal("0")
+
+    card_total = completed_orders.filter(
+        payment_method="card"
+    ).aggregate(total=Sum("total"))["total"] or Decimal("0")
+
+    online_total = completed_orders.filter(
+        payment_method="online"
+    ).aggregate(total=Sum("total"))["total"] or Decimal("0")
 
     return render(
         request,
@@ -1740,6 +1754,9 @@ def sales_report(request):
                 ).count(),
             "start_date": start_date,
             "end_date": end_date,
+            "cash_total": cash_total,
+            "card_total": card_total,
+            "online_total": online_total,
         }
     )
 
