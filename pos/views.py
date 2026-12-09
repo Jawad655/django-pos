@@ -1754,9 +1754,9 @@ def sales_report(request):
                 ).count(),
             "start_date": start_date,
             "end_date": end_date,
-            "cash_total": cash_total,
-            "card_total": card_total,
-            "online_total": online_total,
+            "cash_sales": cash_total,
+            "card_sales": card_total,
+            "online_sales": online_total,
         }
     )
 
