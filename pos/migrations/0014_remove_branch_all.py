@@ -9,12 +9,11 @@ class Migration(migrations.Migration):
     operations = [
         migrations.RunSQL(
             """
-            ALTER TABLE pos_category DROP COLUMN IF EXISTS branch_id;
-            ALTER TABLE pos_menuitem DROP COLUMN IF EXISTS branch_id;
-            ALTER TABLE pos_order DROP COLUMN IF EXISTS branch_id;
-            ALTER TABLE pos_orderitem DROP COLUMN IF EXISTS branch_id;
-            ALTER TABLE pos_stock DROP COLUMN IF EXISTS branch_id;
-            ALTER TABLE pos_inventory DROP COLUMN IF EXISTS branch_id;
+            DO $$ BEGIN
+                IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_name = 'pos_menuitem') THEN
+                    ALTER TABLE pos_menuitem DROP COLUMN IF EXISTS branch_id;
+                END IF;
+            END $$;
             """,
             reverse_sql=migrations.RunSQL.noop,
         ),
