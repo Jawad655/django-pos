@@ -595,6 +595,21 @@ def dashboard(request):
     today_orders = orders.filter(
         created_at__date=today
     )
+    
+    cash_sales = orders.filter(
+        status="completed",
+        payment_method="cash"
+    ).aggregate(total=Sum("total"))["total"] or Decimal("0")
+
+    card_sales = orders.filter(
+        status="completed",
+        payment_method="card"
+    ).aggregate(total=Sum("total"))["total"] or Decimal("0")
+
+    online_sales = orders.filter(
+        status="completed",
+        payment_method="online"
+    ).aggregate(total=Sum("total"))["total"] or Decimal("0")
 
     today_sales = today_orders.filter(
         status="completed"
@@ -630,6 +645,9 @@ def dashboard(request):
             "pending_orders": pending_orders,
             "total_sales": total_sales,
             "today_sales": today_sales,
+            "cash_sales": cash_sales,
+            "card_sales": card_sales,
+            "online_sales": online_sales,
             "today_orders": today_orders.count(),
             "total_menu_items": total_menu_items,
             "total_categories": total_categories,
